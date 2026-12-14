@@ -6,6 +6,12 @@ Notable changes to openvox_server are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The class rejects a `reserved_code_cache_mb` above 2048, the largest code
+  cache the JVM starts with. It used to pass the value on, and with
+  openvox_tune 0.1.1 or older that left puppetserver unable to start.
+
 ## [0.1.1] - 2026-10-11
 
 ### Fixed
