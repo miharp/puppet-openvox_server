@@ -6,6 +6,8 @@ Notable changes to openvox_server are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-14
+
 ### Fixed
 
 - The class rejects a `reserved_code_cache_mb` above 2048, the largest code
@@ -74,6 +76,7 @@ Notable changes to openvox_server are recorded here. The format follows
   and 9. OpenVox Server 9 is not packaged for Debian 12, and the class says
   so.
 
-[Unreleased]: https://github.com/miharp/puppet-openvox_server/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/miharp/puppet-openvox_server/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/miharp/puppet-openvox_server/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/miharp/puppet-openvox_server/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/miharp/puppet-openvox_server/releases/tag/v0.1.0
