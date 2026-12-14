@@ -195,7 +195,8 @@
 #
 # @param reserved_code_cache_mb
 #   JVM reserved code cache in MB, `-XX:ReservedCodeCacheSize` in
-#   `JAVA_ARGS`. Unset, left as it is.
+#   `JAVA_ARGS`. The JVM does not start with more than 2048. Unset, left as
+#   it is.
 #
 # @param manage_ca
 #   Whether to manage `services.d/ca.cfg` and the CA at all. Off, `ca` does
@@ -279,7 +280,7 @@ class openvox_server (
   Boolean                             $manage_tuning         = true,
   Optional[Integer[1]]                $max_active_instances  = undef,
   Optional[Integer[512]]              $heap_mb               = undef,
-  Optional[Integer[32]]               $reserved_code_cache_mb = undef,
+  Optional[Integer[32, 2048]]         $reserved_code_cache_mb = undef,
   Boolean                             $manage_ca             = true,
   Boolean                             $ca                    = true,
   Optional[Pattern[/\A[^'"]+\z/]]     $ca_name               = undef,

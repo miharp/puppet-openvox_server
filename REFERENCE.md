@@ -381,10 +381,11 @@ Default value: `undef`
 
 ##### <a name="-openvox_server--reserved_code_cache_mb"></a>`reserved_code_cache_mb`
 
-Data type: `Optional[Integer[32]]`
+Data type: `Optional[Integer[32, 2048]]`
 
 JVM reserved code cache in MB, `-XX:ReservedCodeCacheSize` in
-`JAVA_ARGS`. Unset, left as it is.
+`JAVA_ARGS`. The JVM does not start with more than 2048. Unset, left as
+it is.
 
 Default value: `undef`
 

@@ -622,6 +622,18 @@ describe 'openvox_server' do
 
         it { is_expected.not_to contain_exec('openvox_tune restart puppetserver') }
         it { is_expected.to contain_class('openvox_server::service').that_requires('Class[openvox_server::tuning]') }
+
+        context 'with the largest code cache the JVM starts with' do
+          let(:params) { super().merge(reserved_code_cache_mb: 2048) }
+
+          it { is_expected.to compile.with_all_deps }
+        end
+
+        context 'with a larger code cache than the JVM starts with' do
+          let(:params) { super().merge(reserved_code_cache_mb: 2049) }
+
+          it { is_expected.to compile.and_raise_error(%r{Class\[Openvox_server\]: parameter 'reserved_code_cache_mb' expects .*Integer\[32, 2048\]}) }
+        end
       end
 
       context 'with manage_tuning false' do
